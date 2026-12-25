@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#71ccfa">
+  <meta name="description" content="下一站，去哪儿？答 6 道旅行性格题，抽一张厦门、新疆或东北（哈尔滨和延边）的旅行签。">
+  <meta property="og:title" content="下一站，去哪儿？｜旅行抽签局">
+  <meta property="og:description" content="跟着直觉选 6 次，抽出你的下一站。">
+  <meta property="og:type" content="website">
+  <title>下一站，去哪儿？｜旅行抽签局</title>
+  <link rel="icon" href="cat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.2Q12 12 12 13.7m0 3.1h.01"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="ticket" viewBox="0 0 32 32"><g transform="rotate(-17 16 16)"><path d="M2 13V8q0-2 2-2h24q2 0 2 2v5a3 3 0 0 0 0 6v5q0 2-2 2H4q-2 0-2-2v-5a3 3 0 0 0 0-6Z" fill="#fffdf1"/><path d="M22 7v2m0 4v1m0 4v1m0 4v2"/><path d="m13 11 1.5 3.2 3.5.4-2.6 2.5.8 3.5-3.2-1.7-3.1 1.7.6-3.5L8 14.6l3.5-.4Z" fill="currentColor" stroke-width="1.5"/></g></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 0 6"/></symbol>
+    <symbol id="plane" viewBox="0 0 102 84">
+      <path fill="#fffef2" d="M4 26 97 4 70 79 44 52 30 67 29 42Z"/>
+      <path fill="#8bcdea" d="m29 42 63-36-48 46-14 15Z"/>
+      <path fill="#dbeff6" d="m30 67 6-22L96 5 42 51Z"/>
+      <path d="m42 51 7 7"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 32 40"><path fill="currentColor" stroke="none" d="M16 0Q18 17 32 20 18 22 16 40 13 23 0 20 14 17 16 0Z"/></symbol>
+  </svg>
+  <div id="world" aria-hidden="true">
+    <picture class="land active"><source media="(max-aspect-ratio:4/5)" srcset="xiamen-m.webp"><img src="xiamen.webp" alt="" fetchpriority="high"></picture>
+    <picture class="land"><source media="(max-aspect-ratio:4/5)" srcset="xinjiang-m.webp"><img src="xinjiang.webp" alt="" fetchpriority="low"></picture>
+    <picture class="land"><source media="(max-aspect-ratio:4/5)" srcset="dongbei-m.webp"><img src="dongbei.webp" alt="" fetchpriority="low"></picture>
+    <div class="glints"></div>
+  </div>
+  <div class="veil"></div>
+  <header class="mast">
+    <button class="brand" type="button" aria-label="旅行抽签局，回到首页" data-action="home"><img src="cat.svg" alt="">旅行抽签局</button>
+    <nav aria-label="网页工具">
+      <button class="tool sound" type="button" aria-label="关闭音效" aria-pressed="true" title="关闭音效" data-action="sound"><svg class="icon"><use href="#sound-on"/></svg></button>
+      <button class="tool help" type="button" data-action="rules" aria-haspopup="dialog"><svg class="icon"><use href="#help"/></svg>玩法说明</button>
+    </nav>
+  </header>
+  <main id="stage">
+    <section class="home" id="home" aria-labelledby="headline">
+      <div class="hero">
+        <div class="heading">
+          <svg class="burst" viewBox="0 0 78 78" aria-hidden="true">
+            <path d="M66 36 56 7M44 47 15 24M36 68 5 64" stroke-linecap="round" stroke="#fffdf2" stroke-width="13"/>
+            <path d="M66 36 56 7M44 47 15 24M36 68 5 64" stroke-linecap="round" stroke="#ffbe26" stroke-width="8"/>
+          </svg>
+          <h1 id="headline" tabindex="-1"><img src="lettering.svg" alt="下一站，去哪儿？" width="862" height="156"></h1>
+          <svg class="underline" viewBox="0 0 420 41" aria-hidden="true">
+            <path fill="#ffcf3a" d="M2 28Q113 -13 407 13L391 16Q435 24 396 23 223 13 16 40L26 34Q-7 40 2 28Z"/>
+            <path fill="none" stroke="#ffce32" stroke-width="3" stroke-linecap="round" d="M190 27Q310 14 382 30"/>
+          </svg>
+          <div class="fly" aria-hidden="true">
+            <svg class="trail" viewBox="0 0 286 134" fill="none"><path d="M7 116C61 120 100 98 107 68S83 40 82 61C81 93 156 113 217 47" stroke="currentColor" stroke-linecap="round" stroke-width="2.8" stroke-dasharray="7 9"/></svg>
+            <svg class="icon airplane"><use href="#plane"/></svg>
+          </div>
+        </div>
+        <p>回答 <b>6</b> 道旅行性格题，抽出你的下一站</p>
+        <button class="primary start" type="button" data-action="start"><svg class="icon"><use href="#ticket"/></svg>开始测试<svg class="icon forward"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="scenes" role="group" aria-label="预览目的地">
+        <button data-action="prev-scene" aria-label="上一处风景"><svg class="icon reverse"><use href="#chev"/></svg></button>
+        <div class="now" aria-live="polite" aria-atomic="true">
+          <div><svg class="icon"><use href="#map-pin"/></svg><span id="place">福建 · 厦门</span></div>
+          <div class="pips" aria-hidden="true"><i class="current"></i><i></i><i></i></div>
+        </div>
+        <button data-action="next-scene" aria-label="下一处风景"><svg class="icon"><use href="#chev"/></svg></button>
+      </div>
+      <button class="hello" type="button" data-action="cat" aria-label="和旅行猫打个招呼"><span role="status" hidden></span></button>
+    </section>
+    <section id="play" hidden aria-label="旅行性格测试"></section>
+  </main>
+  <div id="celebrate" aria-hidden="true"></div>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <button type="button" class="close" data-action="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    <div id="modalContent"></div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+  <noscript>请在浏览器中开启 JavaScript，来抽取你的旅行签。</noscript>
+</body>
+</html>
